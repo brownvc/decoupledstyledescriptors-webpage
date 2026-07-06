@@ -1,142 +1,151 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+---
+redirect_from:
+  - decoupledstyledescriptors/
+  - brush/
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
- 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- 	<title>Generating Handwriting via Decoupled Style Descriptors (ECCV2020)</title>
+  <title>Generating Handwriting via Decoupled Style Descriptors (ECCV 2020)</title>
 
- 	<link rel="stylesheet" href="./css/fonts.css" type="text/css" charset="utf-8">
- 	<link rel="stylesheet" href="./css/normalize.css" type="text/css" charset="utf-8">
- 	<link rel="stylesheet" href="./css/main.css" type="text/css" charset="utf-8">
- 	<link rel="stylesheet" href="./css/jht.css" type="text/css" charset="utf-8">
- 	<link rel="stylesheet" href="./css/slimbox2.css" type="text/css" media="screen" />
+  <!-- Brown brand fonts (Minion 3 + Freight Sans), the lab's Adobe Fonts kit. -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/diw5pgv.css">
 
-   <script type="text/javascript" src="./js/vendor/hiddenemail.js"></script>
- 	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
- 	<script type="text/javascript" src="./js/vendor/slimbox2.js"></script>
- 	<script type="text/javascript" src="./js/vendor/glge-compiled-min.js"></script>
- 	<script type="text/javascript">
- 		var _gaq = _gaq || [];
- 		_gaq.push(['_setAccount', 'UA-23628422-1']);
- 		_gaq.push(['_trackPageview']);
+  <!-- Shared BVC project-page styles + JS (bar, logo registry, theme). -->
+  <link rel="stylesheet" href="https://visual.cs.brown.edu/projects/shared/project.css">
+  <script defer src="https://visual.cs.brown.edu/projects/shared/project.js"></script>
 
- 		(function() {
- 			var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
- 			ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
- 			var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
- 		})();
- 	</script>
+  <!-- Pre-paint theme: apply the stored/OS choice before first render (no
+       flash). Same localStorage 'theme' key + attribute as visual.cs.brown.edu. -->
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 
-<body style="max-width: none;">
-	<div class="right-column" style="max-width: 45em; margin: auto;; margin-top: 3em">
+<body>
+  <!-- The BVC bar (crest, section links, social icons, theme toggle) is
+       injected by the shared project.js. -->
 
-		<h1>Generating Handwriting via Decoupled Style Descriptors</h1>
+  <main class="project">
 
-		<p class="phototext" style="max-width: 45em;">
-		<a href="http://www.atsunobukotani.com/research/">Atsunobu Kotani</a>, <a href="http://cs.brown.edu/people/stellex/">Stefanie Tellex</a>, <a href="http://www.jamestompkin.com/">James Tompkin</a>
-    	<br>
-		European Conference on Computer Vision (ECCV) 2020
-		</p>
+    <h1 class="project-title">
+      Generating Handwriting via Decoupled Style Descriptors
+    </h1>
+    <p class="venue">European Conference on Computer Vision (ECCV) 2020</p>
 
-		<img src="files/sample.gif" class="center">
-		<p><em>We synthesize handwriting (bottom) in a target style (top) via learned spaces of style and content,<br>and can exploit any available reference samples (middle) to improve output quality.</em></p>
+    <div class="authors">
+      <span class="author"><a href="http://www.atsunobukotani.com/research/" target="_blank" rel="noopener">Atsunobu Kotani</a>,</span>
+      <span class="author"><a href="http://cs.brown.edu/people/stellex/" target="_blank" rel="noopener">Stefanie Tellex</a>,</span>
+      <span class="author"><a href="https://jamestompkin.com/" target="_blank" rel="noopener">James Tompkin</a></span>
+    </div>
 
-		<h2>Abstract</h2>
-		<p>
-		Representing a space of handwriting stroke styles includes the challenge of representing both the style of each character and the overall style of the human writer. Existing VRNN approaches to representing handwriting often do not distinguish between these different style components, which can reduce model capability. Instead, we introduce the Decoupled Style Descriptor (DSD) model for handwriting, which factors both character- and writer-level styles and allows our model to represent an overall greater space of styles. This approach also increases flexibility: given a few examples, we can generate handwriting in new writer styles, and also now generate handwriting of new characters across writer styles. In experiments, our generated results were preferred over a state of the art baseline method 88% of the time, and in a writer identification task on 20 held-out writers, our DSDs achieved 89.38% accuracy from a single sample word. Overall, DSDs allows us to improve both the quality and flexibility over existing handwriting stroke generation approaches.
-		</p>
+    <nav class="resource-row">
+      <a href="https://arxiv.org/abs/2008.11354">arXiv</a>
+      <a href="#paper">Paper</a>
+      <a href="#video">Video</a>
+      <a href="#code-data">Code + Data</a>
+    </nav>
 
-		<h2>Presentation Video</h2>
-		<!-- <video class="teaser-image" width="720px" controls poster="files/teaser2.png">
-			<source src="files/full_video.mp4" type="video/mp4">
-		</video> -->
-    	<iframe class="teaser-image" width="720" height="405" src="https://www.youtube.com/embed/ZeOtq0iigss" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-		<p>
-		<a href="files/full_video.mp4">Presentation Video<br>(MP4 78.1MB)</a>
-		</p>
+    <figure class="teaser">
+      <img src="./assets/sample.gif" alt="Handwriting synthesised in a target style, with reference samples and generated output">
+      <figcaption>We synthesise handwriting (bottom) in a target style (top) via learned spaces of style and content, and can exploit any available reference samples (middle) to improve output quality.</figcaption>
+    </figure>
 
-		<h2>Files</h2>
+    <section id="abstract-section">
+      <h2 id="abstract">Abstract</h2>
+      <p>
+        Representing a space of handwriting stroke styles includes the challenge of representing both the style of each character and the overall style of the human writer. Existing VRNN approaches to representing handwriting often do not distinguish between these different style components, which can reduce model capability. Instead, we introduce the Decoupled Style Descriptor (DSD) model for handwriting, which factors both character- and writer-level styles and allows our model to represent an overall greater space of styles. This approach also increases flexibility: given a few examples, we can generate handwriting in new writer styles, and also now generate handwriting of new characters across writer styles. In experiments, our generated results were preferred over a state of the art baseline method 88% of the time, and in a writer identification task on 20 held-out writers, our DSDs achieved 89.38% accuracy from a single sample word. Overall, DSDs allows us to improve both the quality and flexibility over existing handwriting stroke generation approaches.
+      </p>
+    </section>
 
-		<table style="min-width: 625px; margin: auto; text-align: center;">
-		<tbody>
-		<tr>
-			<td>
-				<a href="files/main_paper.pdf"><img class="teaser-image" width="100px" src="files/main_paper.jpg"></a>
-			</td>
-			<td>
-				<a href="files/supplement.pdf"><img class="teaser-image" width="100px" src="files/supplement.jpg"></a>
-			</td>
-      <td>
-				<a href="files/presentation.pdf"><img class="teaser-image" width="100px" src="files/slide.png"></a>
-			</td>
-	    	<td>
-				<a href="https://github.com/brownvc/decoupled-style-descriptors"><img class="teaser-image" width="100px" src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"></a>
-			</td>
-      		<td>
-				<a href="https://github.com/brownvc/decoupled-style-descriptors"><img class="teaser-image" width="100px" src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"></a>
-			</td>
-		</tr>
-		<tr>
-			<td valign="top">
-				Paper<br>
-				<a href="https://arxiv.org/abs/2008.11354">arXiv</a> | <a href="files/main_paper.pdf">PDF 2.8MB</a><br>(<a href="files/small_main.pdf">PDF 761KB</a>)
-			</td>
-			<td valign="top">
-				Supplemental<br>
-				<a href="files/supplement.pdf">PDF 5.6MB</a><br><a href="files/explain.mp4">MP4 5.4MB (below)</a>
-			</td>
-      </td>
-        <td valign="top">
-        Presentation<br>
-        <a href="files/presentation.pdf">PDF 4.6MB</a><br><a href="files/presentation.pptx">PowerPoint 5.8MB</a>
-      </td>
-    	<td valign="top">
-				<a href="https://github.com/brownvc/decoupled-style-descriptors">Code</a>
-			</td>
-    	<td valign="top">
-				Dataset<br><a href="https://github.com/brownvc/decoupled-style-descriptors">ZIP 566.6MB</a>
-			</td>
-		</tr>
-		</tbody>
-		</table>
+    <section id="paper-section">
+      <h2 id="paper">Paper</h2>
+      <div class="doc-row">
+        <figure>
+          <a href="./assets/main_paper.pdf"><img src="./assets/main_paper.jpg" alt="Paper first page"></a>
+          <figcaption>Paper<br>
+            <a href="https://arxiv.org/abs/2008.11354">arXiv</a> |
+            <a href="./assets/main_paper.pdf">PDF 2.8&nbsp;MB</a> |
+            <a href="./assets/small_main.pdf">PDF 761&nbsp;KB</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="./assets/supplement.pdf"><img src="./assets/supplement.jpg" alt="Supplemental document first page"></a>
+          <figcaption>Supplemental<br>
+            <a href="./assets/supplement.pdf">PDF 5.6&nbsp;MB</a> |
+            <a href="./assets/explain.mp4">MP4 5.4&nbsp;MB</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-		<h2>Bibtex</h2>
-    	<PRE style="max-width: 625px; margin: auto;">@inproceedings{kotani2020dsd,<br>    author = {Kotani, Atsunobu and Tellex, Stefanie and Tompkin, James},<br>    title = {Generating Handwriting via Decoupled Style Descriptors},<br>    booktitle = {European Conference on Computer Vision (ECCV)},<br>    month = {August},<br>    year = {2020},<br>}
-		</PRE>
+    <section id="video-section">
+      <h2 id="video">Video</h2>
+      <div class="embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/ZeOtq0iigss" title="Presentation video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <p class="centerContent"><a href="./assets/full_video.mp4" download>Download video (MP4, 78&nbsp;MB)</a></p>
+      <figure>
+        <video src="./assets/explain.mp4" controls preload="metadata" style="display:block; width:100%;"></video>
+        <figcaption>Supplemental video: a walkthrough of how we decouple character- and writer-level styles to synthesise new handwriting.<br>
+          <a href="./assets/explain.mp4" download>Download supplemental video (MP4, 5.4&nbsp;MB)</a></figcaption>
+      </figure>
+    </section>
 
-		<h2>Supplemental Method Explanation Video</h2>
+    <section id="code-data-section">
+      <h2 id="code-data">Code + Data</h2>
+      <p>
+        We release our model code together with the BRUSH handwriting dataset at our
+        <a href="https://github.com/brownvc/decoupled-style-descriptors" target="_blank" rel="noopener">GitHub repository</a>.
+        BRUSH collects 27,649 online handwriting samples from 170 writers. Each sample is recorded as online stroke data&mdash;a sequence of (x,&nbsp;y) pen coordinates with an end-of-stroke flag&mdash;alongside its target sentence and a per-point character label, rather than as a rendered image. We release BRUSH for non-commercial research use.
+      </p>
+    </section>
 
-		<video src="files/explain.mp4" class="teaser-image" width="720px" controls></video><br>
-		<a href="files/explain.mp4">(MP4 5.4MB)</a>
+    <section id="slides-section">
+      <h2 id="slides">Slides</h2>
+      <div class="slides-embed" data-pptx="./assets/presentation.pptx"></div>
+      <p class="centerContent">
+        <a href="./assets/presentation.pdf">Download slides (PDF, 4.6&nbsp;MB)</a> |
+        <a href="./assets/presentation.pptx" download>Download slides (PPTX, 5.8&nbsp;MB)</a>
+      </p>
+    </section>
 
-		<h2>Acknowledgements</h2>
+    <section id="citation-section">
+      <h2 id="citation">Citation</h2>
+      <pre class="citation"><code>@inbook{Kotani_2020,
+    author    = {Kotani, Atsunobu and Tellex, Stefanie and Tompkin, James},
+    title     = {Generating Handwriting via Decoupled Style Descriptors},
+    booktitle = {Computer Vision -- ECCV 2020},
+    publisher = {Springer International Publishing},
+    year      = {2020},
+    pages     = {764--780},
+    isbn      = {9783030586102},
+    doi       = {10.1007/978-3-030-58610-2_45},
+}</code></pre>
+    </section>
 
-		<p>
-    This work was supported by the Sloan Foundation and the National Science Foundation under award number IIS-1652561. We thank Kwang In Kim for fruitful discussions and for being our matrix authority. We thank Naveen Srinivasan and Purvi Goel for the ECCV deadline snack delivery service. Finally, we thank all anonymous writers who contributed to our dataset.
-		</p>
+    <section id="acknowledgements-section">
+      <h2 id="acknowledgements">Acknowledgements</h2>
+      <p>
+        This work was supported by the Sloan Foundation and the National Science Foundation under award number IIS-1652561. We thank Kwang In Kim for fruitful discussions and for being our matrix authority. We thank Naveen Srinivasan and Purvi Goel for the ECCV deadline snack delivery service. Finally, we thank all anonymous writers who contributed to our dataset.
+      </p>
+    </section>
 
-		<table style="min-width: 625px; margin: auto; text-align: center;">
-			<tbody>
-				<tr>
-					<td>
-						<a href="http://cs.brown.edu/"><img src="logos/BrownCSLogo.png" width=150px></a>
-					</td>
-				</tr>
-			</tbody>
-		</table>
+    <footer class="logos" data-logos="brown-cs nsf"></footer>
 
-		<!-- Little bit of space -->
-		<p></p>
-
-		<script>
-		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-		ga('create', 'UA-36966695-11', 'auto');
-		ga('send', 'pageview');
-
-		</script>
-	</div>
+  </main>
 </body>
+
+</html>
